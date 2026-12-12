@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta na Luva · Modo Carreira &amp; Altar das Arcanas</title>
+  <meta name="description" content="Protótipo interativo do quadro Carta na Luva (7º Templo Interior): seleção de lutador, perfil estatístico em percentis estilo FIFA e altar de cartas de tarô estilo Hades II." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315120e'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' fill='%23cfa444'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="img/verso_arcana.jpg" />
+  <link rel="preload" as="image" href="img/pqd_hero.jpg" />
+  <link rel="preload" as="image" href="img/prates_hero.jpg" />
+  <link rel="preload" as="image" href="img/poatan_hero.jpg" />
+  <link rel="preload" as="image" href="img/arcana_toque.jpg" />
+  <link rel="preload" as="image" href="img/arcana_tanque_vazio.jpg" />
+  <link rel="preload" as="image" href="img/arcana_mente.jpg" />
+  <link rel="preload" as="image" href="img/arcana_nicotina.jpg" />
+  <link rel="preload" as="image" href="img/arcana_arco_pataxo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-fighter="pqd">
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand-btn" data-screen-btn="select" title="Voltar para a Seleção de Lutadores">
+        <div class="brand-crest">✦</div>
+        <div class="brand-text">
+          <strong>Carta na Luva</strong>
+          <span>7º Templo Interior · v1.1</span>
+        </div>
+      </button>
+
+      <nav class="nav-steps" aria-label="Telas do quadro">
+        <button class="nav-step active" data-screen-btn="select">
+          <span class="step-num">01</span> Seleção <span class="step-detail">de Lutador</span>
+        </button>
+        <button class="nav-step" data-screen-btn="profile">
+          <span class="step-num">02</span> Perfil <span class="step-detail">&amp; Carreira (FIFA)</span>
+        </button>
+        <button class="nav-step" data-screen-btn="altar">
+          <span class="step-num">03</span> Altar <span class="step-detail">das Arcanas (Hades II)</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="fighter-pills" id="fighter-pills" aria-label="Trocar lutador ativo"></div>
+        <button class="rec-toggle" id="btn-recording" title="Oculta controles de simulação para gravação em 16:9">○ Modo Gravação</button>
+        <button class="sim-only" id="btn-reset" title="Restaurar estado inicial da simulação">Resetar</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="screen active" id="screen-select" aria-label="Seleção de Lutador"></section>
+      <section class="screen" id="screen-profile" aria-label="Perfil e Trajetória do Lutador"></section>
+      <section class="screen" id="screen-altar" aria-label="Altar das Arcanas"></section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
